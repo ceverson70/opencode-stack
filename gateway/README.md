@@ -1,5 +1,7 @@
 # OpenCode gateway
 
+This runbook records the installed macOS profile and its EnMaaS verification history. For a different provider, use the [provider-neutral new-device guide](../docs/how-to/set-up-a-new-mac.md) and [deployment reference](../docs/reference/deployment.md).
+
 OpenCode V2.5.0 is installed after the authorized clean reset. Ollama, PostgreSQL, and LiteLLM are running locally. OpenCode uses the native LiteLLM Auto Router. The previous loopback broker is available for rollback.
 
 | Component | Pin | Local address |
@@ -13,9 +15,9 @@ OpenCode V2.5.0 is installed after the authorized clean reset. Ollama, PostgreSQ
 
 OpenCode defaults to `local-gateway/work` on port 4412. The existing production key has a $250 LiteLLM calendar-month window. The separate `opencode-model-testing` key has a $40 monthly window. Both reset at midnight UTC on the first of the month. Strands 2B runs locally through Ollama and classifies each request.
 
-`litellm-enmaas.json` is the staged LiteLLM profile with 16 model IDs that reached inference during the 20-model validation. It uses the Keychain-backed `ENMAAS_KEY` environment reference and the supplied EnMaaS company rates for input and output tokens. Separately billed cache rates and invoice reconciliation are pending. Fable 5.1, Daybreak Blue, Daybreak Red, and GPT-5.6 Cyber returned HTTP 404 and were removed from this profile. Carbon used its full 128-token allowance on reasoning on the first check and returned exactly OK on a retry with a 1,024-token allowance. Sonnet 5.5 returned text and remains in the profile. The active LiteLLM profile registers all 16 validated EnMaaS models. The three free models are enabled, and the 13 paid models are paused pending budget-safe routing. Free-only OpenCode routing is active. The local Strands model is registered separately as a decision deployment. Catalog deployment mappings are pending.
+`litellm-enmaas.json` records the earlier EnMaaS validation profile. The running gateway uses `litellm.json`, with the three approved free models and five paid presets enabled through `work`. Luna is scoped to the Simple outage path. The shared registry retains other validated model entries in a paused state. The input and output rates are the supplied EnMaaS company rates. Separately billed cache rates and invoice reconciliation remain open.
 
-Live provisioning requires matching internal aliases, provider-pinned model IDs, a verified output/token billing cap, four token price buckets, data classes, and verified upstream hard quotas. Providers that can bill overage or enforce only soft quotas need a local quota implementation before activation. LiteLLM keeps the spend record in PostgreSQL and has fail-closed budget admission configured. The broker requests usage for streams and retains conservative reservations in SQLite through failures or disconnects. Its tested admission limit is $285 per UTC calendar month. Translate endpoint billing semantics and verify the reservation against them before enabling each paid route. Free routes use separate virtual keys and bypass the paid reservation.
+Production uses the installed LiteLLM budget windows, PostgreSQL spend records, and per-attempt reservations for paid deployments. The previous broker’s SQLite reservations and $285 cap belong to the rollback stack. Use the [reference](../docs/reference.md) for the current tiers and [explanation](../docs/explanation.md) for the budget and recovery behavior.
 
 ## EnMaaS client configuration
 

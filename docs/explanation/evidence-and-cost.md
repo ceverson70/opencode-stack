@@ -1,0 +1,19 @@
+# Benchmark evidence, caches, and cost
+
+A benchmark, a provider check, and a bill each answer a different question. Comparing candidates requires evidence about the work, the exact variant and harness, and the cost of the entire attempt.
+
+## What the catalog can tell you
+
+Discovery, comparison, and deployment are separate decisions. The scheduled jobs discover candidates and update reviewed evidence when inputs change. The coding scoreboard averages the published results that are available for a candidate and reports coverage. Two candidates may have different combinations of measurements behind their means. Family and head-to-head diagnostics help explain disagreements, but their assumptions differ. Use exact model, effort, and harness matches when interpreting the comparisons. [Benchmark comparison](../../gateway/COMPARISON.md) · [Workload ranking design](../../gateway/README.md#workload-ranking-design)
+
+The catalog can establish that a model is visible or reported by a benchmark. Deployment also requires a verified provider mapping and authorization. The live classifier uses the explicit tier map in the current LiteLLM configuration. Discovery alone leaves that policy in place. Similarly, a scoreboard price illustrates a fixed token mix. Actual cost depends on input and output lengths, cached input, failed attempts, tools, and helpers. Compare completed tasks using observed usage and spend from the gateway. Reconcile those records against the applicable provider's billing or accounting source before drawing conclusions about savings. On this Mac, configured EnMaaS rates inform local reservations and EnMaaS billing supplies the upstream cost evidence. [Model intake runbook](../../gateway/README.md#add-or-update-a-model) · [Routing cost research](../../gateway/ROUTING_RESEARCH.md)
+
+An unchanged verified deployment can reuse recorded results for the same evaluation and settings. A new release is relevant because the older results attach to an exact variant, effort, harness, and version. Use a targeted check for what changed, such as streaming or image support, alongside the saved baseline to avoid paying to repeat an entire unchanged suite.
+
+An exact revision matters. If a provider alias is repointed to new weights, the reasoning preset changes, or the harness changes, an old score may no longer describe the deployed behavior. Repeating a smoke check against an unchanged, verified variant is useful after an operational failure. It supplies availability evidence for that run. A changed variant needs its own identification and eligibility review before old quality claims can carry weight. During source outages the snapshot preserves last known evidence, so its timestamp and source status still matter. [Catalog comparison and retention](../../gateway/README.md#routing-behavior)
+
+## How caches affect the comparison
+
+Prompt cache reuse and response caching affect cost in different ways. An upstream may reuse a matching input prefix and report a cache token count. Retention and the charges for cache reads and writes depend on the provider, mode, and deployment. In this Mac's EnMaaS profile, the GLM smoke test confirmed immediate prefix reuse for one free deployment. Paid EnMaaS cache-read and cache-write prices remain unconfirmed, so reported hits alone do not establish invoice savings. LiteLLM's local response cache is an opt-in shortcut for short, deterministic requests. A local response hit can avoid inference completely, which is a different trade-off from provider-side prefix reuse. [EnMaaS prompt caching](../../gateway/README.md#enmaas-prompt-caching) · [LiteLLM response cache](../../gateway/README.md#litellm-local-response-cache)
+
+Related reading [Routing and spending decisions](routing-and-spending.md) and [Context, memory, and review feedback](context-and-feedback.md).

@@ -1,12 +1,35 @@
 # OpenCode stack
 
-Local OpenCode V2 and LiteLLM routing with Strands, Engram feedback, catalog refresh, and the curated skill catalog. See the [gateway runbook](gateway/README.md) and [checklist](gateway/CHECKLIST.md).
+Local OpenCode V2 and LiteLLM routing with Strands, Engram feedback, catalog refresh, and the curated skill catalog.
+
+## Documentation
+
+- [Tutorial](docs/tutorial.md) — take the local checkout through its first verification and OpenCode use.
+- [How-to guides](docs/how-to.md) — operate the stack, troubleshoot it, review decisions, and update models.
+- [Reference](docs/reference.md) — look up versions, paths, ports, routing rules, budgets, and feedback formats.
+- [Explanation](docs/explanation.md) — understand how OpenCode, LiteLLM, Strands, and Engram fit together.
+
+The [gateway runbook](gateway/README.md) retains deployment notes and verification history. The [checklist](gateway/CHECKLIST.md) tracks active and deferred work.
 
 ## Run tests
 
 Run `./test.sh` for Python unit and regression tests plus OpenCode plugin unit tests. The runner needs Node.js with TypeScript test support and Python 3.12 with the pinned LiteLLM Community dependency in [versions.json](gateway/versions.json). It reuses the existing gateway virtual environment when available. On a clean checkout, install the pinned dependency into `.venv`, or set `OPENCODE_STACK_TEST_PYTHON` to a compatible executable. Default tests use fixtures without company credentials or paid calls.
 
+For a fresh source checkout without the installed gateway virtual environment, create a test environment once:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install 'litellm[proxy]==1.113.4'
+./test.sh
+```
+
+See [versions.json](gateway/versions.json) for the pin when updating the stack. Dependency installation uses the package registry. The test commands themselves use local fixtures.
+
 `./test.sh --integration` also runs the installed OpenCode V2 loopback integration tests. It requires the local OpenCode binary, Engram, and Strands listener used by the Engram form fixture. Live provider smoke checks are separate and opt-in.
+
+## Provider profiles
+
+The guides describe OpenCode, LiteLLM, classification, and feedback independently of the upstream provider. This Mac uses EnMaaS. Its routes, credential names, rates, and fallback rules are a worked example. Follow [Set up a new Mac](docs/how-to/set-up-a-new-mac.md) to choose and verify a provider profile. Before moving the example to another upstream, adapt the scoped keys, paid admission, attachment routing, and tier mappings to that deployment and rerun the local tests.
 
 ## Deployment files
 
