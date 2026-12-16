@@ -2,6 +2,21 @@
 
 Use this procedure for a new model or materially changed preset. Existing production aliases stay in place while you collect evidence.
 
+## Benchmark the personal native LiteLLM catalog
+
+The personal profile shares the routing calibration cases and exact JSON scorer with the work profile. It selects models from the native gateway's active catalog on this Mac, not from the EnMaaS roster. It does not change production priorities, effort settings, or model access.
+
+```sh
+cd "$HOME/Development/opencode-stack"
+runtime="$HOME/.config/rex/gateway/runtime"
+"$runtime/litellm-venv/bin/python" -B gateway/calibrate_routing.py --personal \
+  --output "$runtime/personal-calibration-$(date +%s).json"
+```
+
+The default screen runs one existing case each for debugging, implementation, planning, and review on each eligible model. Use `--personal-full` for every fixture or `--discover-only` to list active registrations without calling models. Use a fresh output file for each run. Reports distinguish transport or authorization failures from incorrect answers.
+
+Go uses the existing native gateway's scoped key. For Claude, the benchmark uses Claude Code with the school OAuth login, a transient Claude-only LiteLLM key, and a session-local request for high effort. The CLI does not report effective effort, and the account may cap it. A model registered without an approved benchmark login is reported as untested; the benchmark does not call a paid API-key fallback. Results are comparable on the same prompts and scoring, but elapsed times include the client path and are not pure provider latency.
+
 ## Discover and evaluate a model candidate
 
 From the installed gateway directory, run discovery on demand:

@@ -188,6 +188,10 @@ def collect(fixtures=FIXTURES, *, max_output_tokens=MAX_OUTPUT_TOKENS, json_mode
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--personal", action="store_true",
+                        help="Use the active native LiteLLM catalog on this Mac, not the work profile")
+    parser.add_argument("--personal-full", action="store_true", help="Run all fixtures in personal mode")
+    parser.add_argument("--discover-only", action="store_true", help="List the personal catalog without inference")
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
     parser.add_argument("--max-output-tokens", type=int, default=MAX_OUTPUT_TOKENS)
     format_options = parser.add_mutually_exclusive_group()
@@ -205,8 +209,18 @@ def main():
         parser.error("--max-output-tokens must be positive")
     json_models = () if args.prompt_json_only else args.json_model or DEFAULT_JSON_MODE_ROUTES
     previous = json.loads(args.resume_from.read_text()) if args.resume_from else None
-    results = collect(args.fixtures, max_output_tokens=args.max_output_tokens, json_models=json_models,
-                      previous=previous)
+    if args.personal:
+        from personal_calibration import collect as collect_personal
+        if args.resume_from or args.json_model or args.prompt_json_only:
+            parser.error("Work-profile resume and JSON-mode overrides do not apply to personal runs")
+        cap = min(args.max_output_tokens, 1024)
+        results = collect_personal(args.fixtures, max_output_tokens=cap, full=args.personal_full,
+                                   discover_only=args.discover_only)
+    else:
+        if args.personal_full or args.discover_only:
+            parser.error("--personal-full and --discover-only require --personal")
+        results = collect(args.fixtures, max_output_tokens=args.max_output_tokens, json_models=json_models,
+                          previous=previous)
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(results, handle, indent=2, allow_nan=False)
         handle.write("\n")
