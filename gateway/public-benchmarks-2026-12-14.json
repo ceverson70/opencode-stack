@@ -1,0 +1,474 @@
+{
+  "as_of": "2026-12-14",
+  "reference_slugs": [
+    "glm-5-3",
+    "inkling-2-small",
+    "muse-spark-open"
+  ],
+  "models": [
+    {
+      "slug": "gpt-6-2-astra",
+      "model": "GPT‑6.2 Astra",
+      "published_effort": "Max",
+      "aa_variant": "GPT-6.2 Astra (Max)",
+      "aa_model_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+      "aa_slug": "gpt-6-2-astra",
+      "source_url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "6.4",
+        "output": "32"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.6459999999999999,
+        "terminalbench_v4_0": 0.6409999999999999,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.45399999999999996,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1637,
+        "aa_lcr": null,
+        "automationbench_aa": 0.772,
+        "aa_omniscience_accuracy": 0.6857,
+        "aa_omniscience_non_hallucination_rate": 0.4093
+      }
+    },
+    {
+      "slug": "gemini-4-neon",
+      "model": "Gemini 4 Neon",
+      "published_effort": "Xhigh",
+      "aa_variant": "Gemini 4 Neon (Xhigh)",
+      "aa_model_id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+      "aa_slug": "gemini-4-neon",
+      "source_url": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "2.34",
+        "output": "11.7"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.652,
+        "terminalbench_v4_0": 0.636,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.444,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1692,
+        "aa_lcr": null,
+        "automationbench_aa": 0.7929999999999999,
+        "aa_omniscience_accuracy": 0.6047,
+        "aa_omniscience_non_hallucination_rate": 0.8558
+      }
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "model": "Claude Sonnet 5.5",
+      "published_effort": "Max, default fallback",
+      "aa_variant": "Claude Sonnet 5.5 (Max, Default Fallback)",
+      "aa_model_id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
+      "aa_slug": "claude-sonnet-5-5",
+      "source_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "1.8",
+        "output": "9"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.652,
+        "terminalbench_v4_0": 0.636,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.419,
+        "frontiercode_v1_1": 0.45799999999999996,
+        "scicode": 0.61
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1805,
+        "aa_lcr": 0.8270000000000001,
+        "automationbench_aa": 0.718,
+        "aa_omniscience_accuracy": 0.5146999999999999,
+        "aa_omniscience_non_hallucination_rate": 0.5672999999999999
+      }
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "model": "Gemini 4 Carbon",
+      "published_effort": "High",
+      "aa_variant": "Gemini 4 Carbon (High)",
+      "aa_model_id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
+      "aa_slug": "gemini-4-carbon",
+      "source_url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "3.12",
+        "output": "15.6"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.662,
+        "terminalbench_v4_0": 0.652,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.406,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1611,
+        "aa_lcr": null,
+        "automationbench_aa": 0.778,
+        "aa_omniscience_accuracy": 0.5827,
+        "aa_omniscience_non_hallucination_rate": 0.8858
+      }
+    },
+    {
+      "slug": "claude-opus-5-5",
+      "model": "Claude Opus 5.5",
+      "published_effort": "Max, default fallback",
+      "aa_variant": "Claude Opus 5.5 (Max, Default Fallback)",
+      "aa_model_id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+      "aa_slug": "claude-opus-5-5",
+      "source_url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "3.6",
+        "output": "18"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.591,
+        "terminalbench_v4_0": 0.596,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.469,
+        "frontiercode_v1_1": 0.522,
+        "scicode": 0.669
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1790,
+        "aa_lcr": 0.847,
+        "automationbench_aa": 0.695,
+        "aa_omniscience_accuracy": 0.655,
+        "aa_omniscience_non_hallucination_rate": 0.4966
+      }
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "model": "GPT‑6.2 Sol",
+      "published_effort": "Max",
+      "aa_variant": "GPT-6.2 Sol (Max)",
+      "aa_model_id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+      "aa_slug": "gpt-6-2-sol",
+      "source_url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "1.6",
+        "output": "8"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.601,
+        "terminalbench_v4_0": 0.601,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.444,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1607,
+        "aa_lcr": null,
+        "automationbench_aa": 0.713,
+        "aa_omniscience_accuracy": 0.6163000000000001,
+        "aa_omniscience_non_hallucination_rate": 0.4457
+      }
+    },
+    {
+      "slug": "gpt-6-1-terra",
+      "model": "GPT‑6.1 Terra",
+      "published_effort": "Max",
+      "aa_variant": "GPT-6.1 Terra (Max)",
+      "aa_model_id": "b0c462cf-f2d0-4126-9434-28db9502219f",
+      "aa_slug": "gpt-6-1-terra",
+      "source_url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "0.8",
+        "output": "4"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.5660000000000001,
+        "terminalbench_v4_0": 0.556,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.42100000000000004,
+        "frontiercode_v1_1": 0.36,
+        "scicode": 0.551
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1396,
+        "aa_lcr": 0.8270000000000001,
+        "automationbench_aa": 0.602,
+        "aa_omniscience_accuracy": 0.4763,
+        "aa_omniscience_non_hallucination_rate": 0.655
+      }
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "model": "Gemini 4 Hydrogen",
+      "published_effort": "Xhigh",
+      "aa_variant": "Gemini 4 Hydrogen (Xhigh)",
+      "aa_model_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+      "aa_slug": "gemini-4-hydrogen",
+      "source_url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "1.17",
+        "output": "5.85"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.551,
+        "terminalbench_v4_0": 0.535,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.39,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1562,
+        "aa_lcr": null,
+        "automationbench_aa": 0.7609999999999999,
+        "aa_omniscience_accuracy": 0.5047,
+        "aa_omniscience_non_hallucination_rate": 0.9152
+      }
+    },
+    {
+      "slug": "gemini-4-argon",
+      "model": "Gemini 4 Argon",
+      "published_effort": "High",
+      "aa_variant": "Gemini 4 Argon (High)",
+      "aa_model_id": "d366dfa1-d940-4788-aa73-d298c45699b3",
+      "aa_slug": "gemini-4-argon",
+      "source_url": "https://artificialanalysis.ai/models/gemini-4-argon",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "3.12",
+        "output": "15.6"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.581,
+        "terminalbench_v4_0": 0.5710000000000001,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.257,
+        "frontiercode_v1_1": 0.435,
+        "scicode": 0.618
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1481,
+        "aa_lcr": 0.797,
+        "automationbench_aa": 0.775,
+        "aa_omniscience_accuracy": 0.483,
+        "aa_omniscience_non_hallucination_rate": 0.9573999999999999
+      }
+    },
+    {
+      "slug": "claude-haiku-5-5",
+      "model": "Claude Haiku 5.5",
+      "published_effort": "Max",
+      "aa_variant": "Claude Haiku 5.5 (Max)",
+      "aa_model_id": "7d064a11-6e78-4030-b535-cdf940615041",
+      "aa_slug": "claude-haiku-5-5",
+      "source_url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "0.09",
+        "output": "0.45"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.33299999999999996,
+        "terminalbench_v4_0": 0.32799999999999996,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.349,
+        "frontiercode_v1_1": 0.418,
+        "scicode": 0.55
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1568,
+        "aa_lcr": 0.8270000000000001,
+        "automationbench_aa": 0.354,
+        "aa_omniscience_accuracy": 0.3467,
+        "aa_omniscience_non_hallucination_rate": 0.6577
+      }
+    },
+    {
+      "slug": "glm-5-3",
+      "model": "GLM‑5.3",
+      "published_effort": "Max",
+      "aa_variant": "GLM-5.3 (Max)",
+      "aa_model_id": "cd684ea4-b475-4269-b001-d469d06d8a7a",
+      "aa_slug": "glm-5-3",
+      "source_url": "https://artificialanalysis.ai/models/glm-5-3",
+      "enmaas_free": true,
+      "company_usd_per_million": {
+        "input": "0",
+        "output": "0"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.409,
+        "terminalbench_v4_0": 0.419,
+        "terminalbench_v2_1": 0.8390000000000001,
+        "frontiercode_v2_0": 0.21600000000000003,
+        "frontiercode_v1_1": 0.401,
+        "scicode": 0.59
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1494,
+        "aa_lcr": 0.797,
+        "automationbench_aa": 0.622,
+        "aa_omniscience_accuracy": 0.3233,
+        "aa_omniscience_non_hallucination_rate": 0.6113000000000001
+      }
+    },
+    {
+      "slug": "inkling-2-small",
+      "model": "Inkling 2 Small",
+      "published_effort": "Published setting",
+      "aa_variant": "Inkling 2 Small",
+      "aa_model_id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
+      "aa_slug": "inkling-2-small",
+      "source_url": "https://artificialanalysis.ai/models/inkling-2-small",
+      "enmaas_free": true,
+      "company_usd_per_million": {
+        "input": "0",
+        "output": "0"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.136,
+        "terminalbench_v4_0": 0.131,
+        "terminalbench_v2_1": 0.813,
+        "frontiercode_v2_0": 0.254,
+        "frontiercode_v1_1": null,
+        "scicode": 0.523
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1527,
+        "aa_lcr": 0.833,
+        "automationbench_aa": 0.456,
+        "aa_omniscience_accuracy": 0.33770000000000006,
+        "aa_omniscience_non_hallucination_rate": 0.7333
+      }
+    },
+    {
+      "slug": "gpt-6-luna",
+      "model": "GPT‑6 Luna",
+      "published_effort": "Max",
+      "aa_variant": "GPT-6 Luna (Max)",
+      "aa_model_id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+      "aa_slug": "gpt-6-luna",
+      "source_url": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "0.08",
+        "output": "0.4"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.126,
+        "terminalbench_v4_0": 0.126,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": 0.252,
+        "frontiercode_v1_1": 0.419,
+        "scicode": 0.546
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1335,
+        "aa_lcr": 0.833,
+        "automationbench_aa": 0.532,
+        "aa_omniscience_accuracy": 0.39630000000000004,
+        "aa_omniscience_non_hallucination_rate": 0.2065
+      }
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "model": "Gemini 3.8 Flash",
+      "published_effort": "High",
+      "aa_variant": "Gemini 3.8 Flash (High)",
+      "aa_model_id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
+      "aa_slug": "gemini-3-8-flash",
+      "source_url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "0.585",
+        "output": "2.925"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.182,
+        "terminalbench_v4_0": 0.19699999999999998,
+        "terminalbench_v2_1": 0.8759999999999999,
+        "frontiercode_v2_0": 0.187,
+        "frontiercode_v1_1": 0.364,
+        "scicode": 0.5660000000000001
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1206,
+        "aa_lcr": 0.813,
+        "automationbench_aa": 0.599,
+        "aa_omniscience_accuracy": 0.5053,
+        "aa_omniscience_non_hallucination_rate": 0.44880000000000003
+      }
+    },
+    {
+      "slug": "muse-spark-open",
+      "model": "Muse Spark Open",
+      "published_effort": "Xhigh",
+      "aa_variant": "Muse Spark Open (Xhigh)",
+      "aa_model_id": "3661c8fb-caf7-4118-aa18-65b84fea8e44",
+      "aa_slug": "muse-spark-open",
+      "source_url": "https://artificialanalysis.ai/models/muse-spark-open",
+      "enmaas_free": true,
+      "company_usd_per_million": {
+        "input": "0",
+        "output": "0"
+      },
+      "coding": {
+        "terminalbench_v4_1": 0.081,
+        "terminalbench_v4_0": 0.081,
+        "terminalbench_v2_1": 0.764,
+        "frontiercode_v2_0": 0.076,
+        "frontiercode_v1_1": 0.276,
+        "scicode": 0.584
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": 1281,
+        "aa_lcr": 0.7829999999999999,
+        "automationbench_aa": 0.49700000000000005,
+        "aa_omniscience_accuracy": 0.4203,
+        "aa_omniscience_non_hallucination_rate": 0.72
+      }
+    },
+    {
+      "slug": "codex-auto-review",
+      "model": "Codex Auto Review",
+      "published_effort": null,
+      "aa_variant": null,
+      "aa_model_id": null,
+      "aa_slug": null,
+      "source_url": null,
+      "enmaas_free": false,
+      "company_usd_per_million": {
+        "input": "4",
+        "output": "24"
+      },
+      "coding": {
+        "terminalbench_v4_1": null,
+        "terminalbench_v4_0": null,
+        "terminalbench_v2_1": null,
+        "frontiercode_v2_0": null,
+        "frontiercode_v1_1": null,
+        "scicode": null
+      },
+      "engineering_reference": {
+        "aa_briefcase_elo": null,
+        "aa_lcr": null,
+        "automationbench_aa": null,
+        "aa_omniscience_accuracy": null,
+        "aa_omniscience_non_hallucination_rate": null
+      }
+    }
+  ]
+}

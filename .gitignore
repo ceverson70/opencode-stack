@@ -1,0 +1,20 @@
+# Local deployment state and credentials
+**/runtime/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.venv/
+**/venv/
+**/node_modules/
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.sqlite*
+**/*.db
+**/*.log
+**/*.gguf
+**/*.safetensors
+**/*feedback.jsonl

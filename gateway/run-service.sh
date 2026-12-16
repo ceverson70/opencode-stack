@@ -1,0 +1,49 @@
+#!/bin/sh
+set +x
+set -eu
+umask 077
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+runtime="$root/runtime"
+mkdir -p "$runtime"
+
+case "$1" in
+    postgres)
+        if [ ! -f "$runtime/postgres/PG_VERSION" ]; then
+            printf '%s\n' 'The dedicated PostgreSQL cluster needs initialization.' >&2
+            exit 1
+        fi
+        exec /opt/homebrew/opt/postgresql@18/bin/postgres -D "$runtime/postgres" \
+            -p 4414 -h 127.0.0.1 -k "$runtime"
+        ;;
+    laya)
+        export LAYA_HOST=127.0.0.1 LAYA_PORT=4413 LAYA_MODELS=english LAYA_DEVICE=cpu
+        export HF_HOME="$runtime/huggingface" HF_HUB_OFFLINE=1 LAYA_JEV_STRICT=1
+        exec "$root/runtime/laya-venv/bin/laya-serve"
+        ;;
+    litellm)
+        /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -B \
+            "$root/policy.py" "$root/litellm.json"
+        : "${LITELLM_MASTER_KEY:?LiteLLM master-key reference is unavailable}"
+        : "${DATABASE_URL:?LiteLLM database connection reference is unavailable}"
+        if [ -n "${ENMAAS_KEYCHAIN_SERVICE:-}" ]; then
+            : "${ENMAAS_KEYCHAIN_ACCOUNT:?EnMaaS Keychain account is unavailable}"
+            : "${ENMAAS_KEYCHAIN_PATH:?EnMaaS Keychain path is unavailable}"
+            ENMAAS_KEY=$(/usr/bin/security find-generic-password \
+                -s "$ENMAAS_KEYCHAIN_SERVICE" -a "$ENMAAS_KEYCHAIN_ACCOUNT" \
+                -w "$ENMAAS_KEYCHAIN_PATH")
+            : "${ENMAAS_KEY:?EnMaaS Keychain item was empty}"
+            export ENMAAS_KEY
+        fi
+        # MCP pagination needs an explicit salt. Keep the existing database encryption key.
+        export LITELLM_SALT_KEY="${LITELLM_SALT_KEY:-$LITELLM_MASTER_KEY}"
+        export LITELLM_LOCAL_MODEL_COST_MAP=True
+        export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
+        exec "$runtime/litellm-venv/bin/litellm" --config "$root/litellm.json" \
+            --host 127.0.0.1 --port 4412
+        ;;
+    broker)
+        exec /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -B \
+            "$root/broker.py" "$root/routes.json" "$runtime"
+        ;;
+    *) exit 64 ;;
+esac

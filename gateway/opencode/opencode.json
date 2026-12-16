@@ -1,0 +1,176 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local-gateway/work",
+  "providers": {
+    "local-gateway": {
+      "name": "Local Gateway",
+      "env": [
+        "OPENCODE_GATEWAY_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:4412/v1",
+        "apiKey": "{env:OPENCODE_GATEWAY_KEY}"
+      },
+      "models": {
+        "work": {
+          "name": "Work",
+          "limit": {
+            "context": 65536,
+            "input": 57344,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "enmaas-muse-spark-open-xhigh": {
+          "name": "Muse Spark Open (free repository helper)",
+          "limit": {
+            "context": 65536,
+            "input": 57344,
+            "output": 4096
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "package": "@tarquinen/opencode-dcp@3.2.2"
+    },
+    {
+      "package": "./plugins/local-routing",
+      "options": {
+        "routingSignals": true
+      }
+    },
+    {
+      "package": "./plugins/engram-memory"
+    },
+    {
+      "package": "./plugins/engram-decision-review"
+    }
+  ],
+  "permissions": [
+    {
+      "action": "compress",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ],
+  "instructions": [
+    "./sprint-instructions.md",
+    "./plugins/engram-memory/instructions.md"
+  ],
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 12000
+    },
+    "buffer": "20%"
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "local-gateway",
+      "effect": "allow"
+    }
+  ],
+  "agents": {
+    "free-repo-reader": {
+      "mode": "subagent",
+      "description": "Scoped free read-only codebase exploration for a broad lookup; returns compact file and line evidence.",
+      "model": "local-gateway/enmaas-muse-spark-open-xhigh",
+      "steps": 8,
+      "system": "Explore only the current repository. Use read, glob, and grep. Return a short answer with file and line references, note uncertainty, and omit raw logs and secrets.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": ".env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": ".env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*/.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*/.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.pem",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.key",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*id_rsa*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*id_ed25519*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "tool_output": {
+    "max_lines": 1000,
+    "max_bytes": 32768
+  }
+}

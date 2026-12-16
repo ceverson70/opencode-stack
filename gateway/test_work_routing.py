@@ -1,0 +1,259 @@
+import asyncio
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+from types import SimpleNamespace
+import unittest
+
+import litellm
+from litellm.types.router import RouterRateLimitError, RoutingContext
+from work_routing import (
+    COMPLEX_GLM, GLM_MAX, HAIKU, INKLING, MUSE, NEON, OPUS, SIMPLE_MUSE, SOL,
+    SIMPLE_FREE, SIMPLE_LUNA, SimpleLunaGuard, TaskMeter, UpgradeLedger, WorkRouting,
+)
+
+
+def context(models, *, outcome=None, kind="primary", endpoint="/v1/chat/completions",
+            owner="fixture-key", task="b6bf82b1-5d18-43ed-a60f-f26118b645ed"):
+    headers = {"x-local-session": "ses_fixture", "x-local-task": task, "x-local-kind": kind}
+    if outcome is not None:
+        headers["x-local-outcome"] = outcome
+    metadata = {"user_api_key_hash": owner, "user_api_key_alias": "fixture-alias",
+                "endpoint": "http://127.0.0.1:4412" + endpoint, "headers": headers}
+    return RoutingContext(raw_messages=[], structured_messages=[], candidate_models=models, metadata=metadata)
+
+
+class WorkRoutingTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name)
+        self.ledger = UpgradeLedger(self.path / "claims.sqlite3")
+        self.enabled = {HAIKU, SOL, NEON, OPUS}
+        self.router = WorkRouting(self.ledger, lambda model, _alias: model in self.enabled)
+
+    async def choose(self, models, **options):
+        return (await self.router.run(context(models, **options))).candidate_models
+
+    async def test_simple_never_quality_escalates_and_medium_starts_free(self):
+        self.assertEqual(await self.choose([MUSE], outcome="repeated_tool_failure"), [MUSE])
+        self.assertEqual(await self.choose([SIMPLE_MUSE], outcome="repeated_tool_failure"), [SIMPLE_MUSE])
+        self.assertEqual(await self.choose([INKLING, HAIKU]), [INKLING])
+        self.assertEqual(await self.choose([HAIKU]), [])
+
+    async def test_one_durable_quality_escalation_across_reclassification_and_owners(self):
+        outcome = "check_failed_after_repair"
+        self.assertEqual(await self.choose([INKLING, HAIKU], outcome=outcome), [HAIKU])
+        self.router.ledger = UpgradeLedger(self.ledger.path)
+        self.assertEqual(await self.choose([INKLING, HAIKU]), [HAIKU])
+        self.assertEqual(await self.choose([COMPLEX_GLM, SOL], outcome=outcome), [COMPLEX_GLM])
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS]), [NEON])
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS], outcome=outcome), [NEON])
+        self.enabled.remove(NEON)
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS], outcome=outcome), [GLM_MAX])
+        self.assertEqual(await self.choose([COMPLEX_GLM, SOL], outcome=outcome, owner="other"), [SOL])
+        self.enabled.remove(HAIKU)
+        self.assertEqual(await self.choose([INKLING, HAIKU]), [INKLING])
+
+    async def test_simultaneous_signals_can_only_claim_one_different_model(self):
+        # Initialize the database before racing two independent requests.
+        first, second = await asyncio.gather(
+            self.choose([INKLING, HAIKU], outcome="repeated_tool_failure"),
+            self.choose([COMPLEX_GLM, SOL], outcome="check_failed_after_repair"),
+        )
+        self.assertEqual(sum((first == [HAIKU], second == [SOL])), 1)
+
+    async def test_paid_first_reasoning_and_degraded_free_if_ineligible(self):
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS]), [NEON])
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS], outcome="repeated_tool_failure"), [OPUS])
+        self.enabled.clear()
+        self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS]), [GLM_MAX])
+
+    async def test_config_loader_shares_guard_and_outcome_acknowledgments(self):
+        from litellm.proxy.types_utils.utils import get_instance_fn
+
+        config_path = str(Path(__file__).with_name("litellm.json"))
+        config = json.loads(Path(config_path).read_text())
+        callbacks = {
+            path.rsplit(".", 1)[-1]: get_instance_fn(path, config_path)
+            for path in config["litellm_settings"]["callbacks"]
+        }
+        model = next(row for row in config["model_list"] if row["model_name"] == "work")
+        plugin_path, = model["litellm_params"]["complexity_router_config"]["plugins"]
+        plugin = get_instance_fn(plugin_path, config_path)
+        self.assertIs(plugin.simple_guard, callbacks["simple_luna_guard"])
+
+        fixture = context([SIMPLE_MUSE], outcome="repeated_tool_failure")
+        fixture.metadata["user_api_key_alias"] = "opencode-native-auto"
+        auth = SimpleNamespace(key_alias="opencode-native-auto", api_key="fixture-key", is_session_token=False)
+        headers = fixture.metadata["headers"]
+        signal = "aa071d39-3892-4286-9d8a-5afe46765247"
+        headers["x-local-outcome-id"] = signal
+        respond = callbacks["task_meter"].async_post_call_response_headers_hook
+        self.assertIsNone(await respond({}, auth, object(), headers))
+        await plugin.run(fixture)
+        self.assertEqual(await respond({}, auth, object(), headers), {"x-local-outcome-ack": signal})
+        self.assertIsNone(await respond({}, auth, None, headers))
+        wrong_auth = SimpleNamespace(key_alias=auth.key_alias, api_key="other-key", is_session_token=False)
+        self.assertIsNone(await respond({}, wrong_auth, object(), headers))
+        self.assertIsNone(await respond({}, auth, object(), {**headers, "x-local-outcome-id": "forged"}))
+
+    async def test_previews_and_auxiliary_calls_stay_free_without_consuming_state(self):
+        for options in ({"endpoint": "/auto_router/test_routing"}, {"kind": "compaction"},
+                        {"kind": "helper"}, {"task": "invalid"}, {"owner": None}):
+            self.assertEqual(await self.choose([GLM_MAX, NEON, OPUS],
+                                               outcome="repeated_tool_failure", **options), [GLM_MAX])
+        self.assertFalse(self.ledger.path.exists())
+        self.assertEqual(await self.choose([NEON, SOL]), [])
+
+    async def test_meter_emits_only_usage_and_route_metadata(self):
+        meter_path = self.path / "events.jsonl"
+        meter = TaskMeter(meter_path, lambda deployment_id: {
+            "model_name": MUSE, "litellm_params": {"model": "openai/test-muse", "reasoning_effort": "xhigh"}
+        } if deployment_id == "fixture-deployment" else None)
+        metadata = context([MUSE], kind="compaction").metadata
+        kwargs = {"litellm_params": {"metadata": metadata},
+                  "standard_logging_object": {"model_group": "work", "model_id": "fixture-deployment",
+                                              "response_cost": 0.0, "response_time": 1.2,
+                                              "messages": "private prompt"}}
+        response = {"usage": {"prompt_tokens": 10, "completion_tokens": 3,
+                              "prompt_tokens_details": {"cached_tokens": 4},
+                              "completion_tokens_details": {"reasoning_tokens": 1}},
+                    "choices": ["private answer"]}
+        await meter.async_log_success_event(kwargs, response, None, None)
+        metadata["headers"]["x-local-session"] = "ses_child"
+        metadata["headers"]["x-local-kind"] = "helper"
+        await meter.async_log_success_event(kwargs, response, None, None)
+        text = meter_path.read_text()
+        row, helper = map(json.loads, text.splitlines())
+        self.assertEqual(row["task"], helper["task"])
+        self.assertEqual(row["task_hash"], helper["task_hash"])
+        self.assertEqual(row["task"], metadata["headers"]["x-local-task"])
+        self.assertEqual(helper["kind"], "helper")
+        self.assertEqual(row["model"], "work")
+        self.assertEqual(row["deployment_id"], "fixture-deployment")
+        self.assertEqual(row["deployment"], MUSE)
+        self.assertEqual(row["backend"], "openai/test-muse")
+        self.assertEqual(row["reasoning_effort"], "xhigh")
+        self.assertEqual(row["cache_read_input_tokens"], 4)
+        self.assertEqual(row["reasoning_tokens"], 1)
+        self.assertIsNone(row["cache_write_input_tokens"])
+        self.assertEqual(row["kind"], "compaction")
+        self.assertNotIn("private", text)
+        self.assertNotIn("fixture-key", text)
+
+
+from work_routing import simple_provider_cooldowns
+
+
+class SimpleLunaFallbackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_native_fallback_uses_luna_only_after_confirmed_outages(self):
+        seen = []
+        failures = dict.fromkeys(SIMPLE_FREE, 503)
+
+        class Provider(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                model = body["model"]
+                seen.append(model)
+                status = failures.get(model, 200)
+                data = ({"id": "fixture", "object": "chat.completion", "model": model,
+                         "choices": [{"index": 0, "message": {"role": "assistant", "content": "OK"},
+                                      "finish_reason": "stop"}]}
+                        if status == 200 else {"error": {"message": "fixture provider failure"}})
+                payload = json.dumps(data).encode()
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+        Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        models = (*SIMPLE_FREE, SIMPLE_LUNA)
+        deployments = [
+            {"model_name": model, "model_info": {"id": model},
+             "litellm_params": {"model": f"openai/{model}", "api_key": "fixture-key",
+                                "api_base": f"http://127.0.0.1:{server.server_port}/v1"}}
+            for model in models
+        ]
+        router = litellm.Router(model_list=deployments, num_retries=0, disable_cooldowns=True,
+                                max_fallbacks=3, fallbacks=[{SIMPLE_MUSE: list(models[1:])}])
+        async def provider_cooldowns(aliases, kwargs, call_type):
+            return await simple_provider_cooldowns(router, aliases, kwargs, call_type)
+
+        guard = SimpleLunaGuard(router.registry().deployment_dict, provider_cooldowns)
+        self.addCleanup(setattr, litellm, "callbacks", litellm.callbacks)
+        litellm.callbacks = [guard]
+        messages = [{"role": "user", "content": "Synthetic local check"}]
+
+        async def prepare_work(model=SIMPLE_MUSE):
+            data = {"model": "work", "metadata": {"rex_simple_request_nonce": "forged"}}
+            await guard.async_pre_call_hook(SimpleNamespace(key_alias="opencode-native-auto"), None, data, "completion")
+            route = RoutingContext(raw_messages=[], structured_messages=[], candidate_models=[model],
+                                   metadata=data["metadata"])
+            await WorkRouting(None, simple_guard=guard).run(route)
+            return data["metadata"]
+
+        result = await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertEqual(result.choices[0].message.content, "OK")
+        self.assertEqual(seen, list(models))
+
+        seen.clear()
+        failures[SIMPLE_MUSE] = 400
+        with self.assertRaises((litellm.BadRequestError, litellm.ServiceUnavailableError)):
+            await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertIn(SIMPLE_MUSE, seen)
+        self.assertNotIn(SIMPLE_LUNA, seen)
+
+        seen.clear()
+        failures[SIMPLE_MUSE] = 503
+        with self.assertRaises(litellm.ServiceUnavailableError):
+            await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work(INKLING))
+        self.assertEqual(seen, list(SIMPLE_FREE))
+
+        seen.clear()
+        with self.assertRaises(litellm.ServiceUnavailableError):
+            await router.acompletion(model=SIMPLE_LUNA, messages=messages,
+                                     metadata={"rex_simple_request_nonce": "forged"})
+        self.assertEqual(seen, [])
+
+        seen.clear()
+        cooldown_cache = router.health().cooldowns
+        for alias in SIMPLE_FREE:
+            cooldown_cache.add_deployment_to_cooldown(alias, RuntimeError("fixture outage"), 503, 30)
+        result = await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertEqual(result.choices[0].message.content, "OK")
+        self.assertEqual(seen, [SIMPLE_LUNA])
+
+        seen.clear()
+        cooldown_cache.add_deployment_to_cooldown(SIMPLE_MUSE, RuntimeError("fixture bad request"), 400, 30)
+        with self.assertRaises((litellm.ServiceUnavailableError, RouterRateLimitError)):
+            await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertNotIn(SIMPLE_LUNA, seen)
+
+        seen.clear()
+        cooldown_cache.add_deployment_to_cooldown(SIMPLE_MUSE, RuntimeError("fixture outage"), 503, 30)
+        with self.assertRaises((litellm.ServiceUnavailableError, RouterRateLimitError)):
+            await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work(),
+                                     response_format={"type": "json_object"})
+        self.assertNotIn(SIMPLE_LUNA, seen)
+
+        seen.clear()
+        cooldown_cache.cooldown_store.evict_local(SIMPLE_FREE[-1])
+        result = await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertEqual(result.choices[0].message.content, "OK")
+        self.assertEqual(seen, [SIMPLE_FREE[-1], SIMPLE_LUNA])
+
+        seen.clear()
+        failures[SIMPLE_FREE[-1]] = 200
+        result = await router.acompletion(model=SIMPLE_MUSE, messages=messages, metadata=await prepare_work())
+        self.assertEqual(result.choices[0].message.content, "OK")
+        self.assertEqual(seen, [SIMPLE_FREE[-1]])

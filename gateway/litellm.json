@@ -1,0 +1,599 @@
+{
+  "model_list": [
+    {
+      "model_name": "rits/zai-org/glm-5-3",
+      "litellm_params": {
+        "model": "openai/rits/zai-org/glm-5-3",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0
+      }
+    },
+    {
+      "model_name": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "litellm_params": {
+        "model": "openai/rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192
+      }
+    },
+    {
+      "model_name": "rits/thinkingmachines/Inkling-2-Small",
+      "litellm_params": {
+        "model": "openai/rits/thinkingmachines/Inkling-2-Small",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": true
+      }
+    },
+    {
+      "model_name": "gpt-6-luna",
+      "litellm_params": {
+        "model": "openai/gpt-6-luna",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 8e-08,
+        "output_cost_per_token": 4e-07,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "gpt-6.1-terra",
+      "litellm_params": {
+        "model": "openai/gpt-6.1-terra",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 8e-07,
+        "output_cost_per_token": 4e-06,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "gpt-6.2-sol",
+      "litellm_params": {
+        "model": "openai/gpt-6.2-sol",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "xhigh"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 1.6e-06,
+        "output_cost_per_token": 8e-06,
+        "blocked": false
+      }
+    },
+    {
+      "model_name": "gpt-6.2-astra",
+      "litellm_params": {
+        "model": "openai/gpt-6.2-astra",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "xhigh"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 6.4e-06,
+        "output_cost_per_token": 3.2e-05,
+        "blocked": false
+      }
+    },
+    {
+      "model_name": "claude-haiku-5-5",
+      "litellm_params": {
+        "model": "anthropic/claude-haiku-5-5",
+        "api_base": "https://work-provider.example.invalid",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 9e-08,
+        "output_cost_per_token": 4.5e-07,
+        "blocked": false
+      }
+    },
+    {
+      "model_name": "claude-sonnet-5-5",
+      "litellm_params": {
+        "model": "anthropic/claude-sonnet-5-5",
+        "api_base": "https://work-provider.example.invalid",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 1.8e-06,
+        "output_cost_per_token": 9e-06,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "claude-opus-5-5",
+      "litellm_params": {
+        "model": "anthropic/claude-opus-5-5",
+        "api_base": "https://work-provider.example.invalid",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 3.6e-06,
+        "output_cost_per_token": 1.8e-05,
+        "blocked": false
+      }
+    },
+    {
+      "model_name": "gemini-3.8-flash",
+      "litellm_params": {
+        "model": "openai/gemini-3.8-flash",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 5.85e-07,
+        "output_cost_per_token": 2.925e-06,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "gemini-4-hydrogen",
+      "litellm_params": {
+        "model": "openai/gemini-4-hydrogen",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 1.17e-06,
+        "output_cost_per_token": 5.85e-06,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "gemini-4-neon",
+      "litellm_params": {
+        "model": "openai/gemini-4-neon",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "xhigh"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 2.34e-06,
+        "output_cost_per_token": 1.17e-05,
+        "blocked": false
+      }
+    },
+    {
+      "model_name": "gemini-4-carbon",
+      "litellm_params": {
+        "model": "openai/gemini-4-carbon",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 3.12e-06,
+        "output_cost_per_token": 1.56e-05,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "gemini-4-argon",
+      "litellm_params": {
+        "model": "openai/gemini-4-argon",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 3.12e-06,
+        "output_cost_per_token": 1.56e-05,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "codex-auto-review",
+      "litellm_params": {
+        "model": "openai/codex-auto-review",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "responses",
+        "input_cost_per_token": 4e-06,
+        "output_cost_per_token": 2.4e-05,
+        "blocked": true
+      }
+    },
+    {
+      "model_name": "strands-decider-local",
+      "litellm_params": {
+        "model": "strands_decider/strands-decider:2b-nvfp4",
+        "api_base": "http://127.0.0.1:11434"
+      },
+      "model_info": {
+        "mode": "decisions",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0
+      }
+    },
+    {
+      "model_name": "enmaas-muse-spark-open-xhigh",
+      "litellm_params": {
+        "model": "openai/rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "xhigh"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": true
+      }
+    },
+    {
+      "model_name": "enmaas-glm-5-3-high",
+      "litellm_params": {
+        "model": "openai/rits/zai-org/glm-5-3",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "high"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": false
+      }
+    },
+    {
+      "model_name": "enmaas-glm-5-3-max",
+      "litellm_params": {
+        "model": "openai/rits/zai-org/glm-5-3",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": false
+      }
+    },
+    {
+      "model_name": "work-simple-muse",
+      "litellm_params": {
+        "model": "openai/rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "xhigh"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "discoverable": false
+      }
+    },
+    {
+      "model_name": "work-simple-inkling",
+      "litellm_params": {
+        "model": "openai/rits/thinkingmachines/Inkling-2-Small",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "discoverable": false
+      }
+    },
+    {
+      "model_name": "work-simple-glm-max",
+      "litellm_params": {
+        "model": "openai/rits/zai-org/glm-5-3",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": false,
+        "discoverable": false
+      }
+    },
+    {
+      "model_name": "work-simple-luna",
+      "litellm_params": {
+        "model": "openai/gpt-6-luna",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 8e-08,
+        "output_cost_per_token": 4e-07,
+        "blocked": false,
+        "discoverable": false
+      }
+    },
+    {
+      "model_name": "work-complex-glm-max",
+      "litellm_params": {
+        "model": "openai/rits/zai-org/glm-5-3",
+        "api_base": "https://work-provider.example.invalid/v1",
+        "api_key": "os.environ/ENMAAS_KEY",
+        "reasoning_effort": "max"
+      },
+      "model_info": {
+        "mode": "chat",
+        "input_cost_per_token": 0.0,
+        "output_cost_per_token": 0.0,
+        "max_input_tokens": 1040384,
+        "max_output_tokens": 8192,
+        "supports_vision": false,
+        "discoverable": false
+      }
+    },
+    {
+      "model_name": "work",
+      "litellm_params": {
+        "model": "auto_router/complexity_router",
+        "complexity_router_default_model": "enmaas-glm-5-3-max",
+        "complexity_router_config": {
+          "classifier_type": "oss_classifier",
+          "opensource_classifier_config": {
+            "deployment_name": "strands-decider-local",
+            "timeout_ms": 10000
+          },
+          "classifier_fallback": "default_model",
+          "tiers": {
+            "SIMPLE": [
+              "work-simple-muse"
+            ],
+            "MEDIUM": [
+              "rits/thinkingmachines/Inkling-2-Small",
+              "claude-haiku-5-5"
+            ],
+            "COMPLEX": [
+              "work-complex-glm-max",
+              "gpt-6.2-sol"
+            ],
+            "REASONING": [
+              "enmaas-glm-5-3-max",
+              "gemini-4-neon",
+              "claude-opus-5-5"
+            ]
+          },
+          "classification_mode": "every_request",
+          "session_affinity": false,
+          "deployment_affinity": true,
+          "stall_escalation_enabled": false,
+          "max_tokens_from_tier_model": "clamp",
+          "plugins": [
+            "routing_entrypoints.work_routing"
+          ]
+        }
+      },
+      "model_info": {
+        "mode": "chat",
+        "max_input_tokens": 57344,
+        "max_output_tokens": 8192,
+        "supports_vision": true
+      }
+    }
+  ],
+  "litellm_settings": {
+    "num_retries": 0,
+    "set_verbose": false,
+    "cache": true,
+    "cache_params": {
+      "type": "local",
+      "mode": "default_off",
+      "ttl": 300,
+      "max_messages": 2,
+      "supported_call_types": [
+        "acompletion"
+      ],
+      "namespace": "rex-lookup-v1"
+    },
+    "callbacks": [
+      "routing_entrypoints.attachment_routing",
+      "routing_entrypoints.task_meter",
+      "routing_entrypoints.simple_luna_guard",
+      "routing_entrypoints.admission"
+    ]
+  },
+  "general_settings": {
+    "master_key": "os.environ/LITELLM_MASTER_KEY",
+    "database_url": "os.environ/DATABASE_URL",
+    "store_model_in_db": false,
+    "disable_spend_logs": false,
+    "fail_closed_budget_enforcement": true,
+    "store_prompts_in_spend_logs": false,
+    "health_check_skip_blocked_background_models": true
+  },
+  "mcp_servers": {
+    "grounded_docs": {
+      "server_id": "e11afeb9-8b19-5e98-8b73-576008679d67",
+      "url": "http://127.0.0.1:4418/mcp",
+      "transport": "http",
+      "allow_all_keys": false
+    },
+    "artificial_analysis": {
+      "server_id": "767b3761-d9e3-5cd7-a8df-6936dd32f64b",
+      "url": "https://mcp.artificialanalysis.ai/mcp",
+      "transport": "http",
+      "allow_all_keys": false,
+      "auth_type": "oauth2",
+      "oauth2_flow": "authorization_code",
+      "issuer": "https://artificialanalysis.ai",
+      "authorization_url": "https://artificialanalysis.ai/api/auth/oauth2/authorize",
+      "token_url": "https://artificialanalysis.ai/api/auth/oauth2/token",
+      "registration_url": "https://artificialanalysis.ai/api/auth/oauth2/register",
+      "scopes": [
+        "language:read",
+        "offline_access"
+      ],
+      "upstream_resource": "https://mcp.artificialanalysis.ai/mcp"
+    },
+    "atlassian_rovo": {
+      "server_id": "5209d08b-c3fa-53fb-8bcc-c68ef2575cc3",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "transport": "http",
+      "allow_all_keys": false,
+      "auth_type": "oauth2",
+      "oauth2_flow": "authorization_code",
+      "allowed_tools": [
+        "getAccessibleAtlassianResources",
+        "getJiraIssue",
+        "listJiraProjects",
+        "listJiraIssueComments",
+        "searchJiraIssuesUsingJql",
+        "getConfluenceContent",
+        "listConfluenceSpaces",
+        "searchConfluenceUsingCql",
+        "discover",
+        "executeRead",
+        "executeWrite"
+      ],
+      "issuer": "https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3",
+      "authorization_url": "https://auth.atlassian.com/authorize",
+      "token_url": "https://auth.atlassian.com/oauth/token",
+      "registration_url": "https://auth.atlassian.com/VCeDsk8ZHncYF1g234fKtc4lNipbBhu3/dcr/register",
+      "scopes": [
+        "read:jira:agent-interface",
+        "search:jira:agent-interface",
+        "read:confluence:agent-interface",
+        "search:confluence:agent-interface",
+        "offline_access",
+        "read:me",
+        "read:account",
+        "write:jira:agent-interface",
+        "write:confluence:agent-interface"
+      ]
+    }
+  },
+  "router_settings": {
+    "fallbacks": [
+      {
+        "work": [
+          "enmaas-muse-spark-open-xhigh",
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "enmaas-muse-spark-open-xhigh": [
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "rits/thinkingmachines/Inkling-2-Small": [
+          "enmaas-muse-spark-open-xhigh",
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "enmaas-glm-5-3-high": [
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-muse-spark-open-xhigh"
+        ]
+      },
+      {
+        "enmaas-glm-5-3-max": [
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-muse-spark-open-xhigh"
+        ]
+      },
+      {
+        "claude-haiku-5-5": [
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-muse-spark-open-xhigh"
+        ]
+      },
+      {
+        "gpt-6.2-sol": [
+          "work-complex-glm-max",
+          "enmaas-muse-spark-open-xhigh"
+        ]
+      },
+      {
+        "gemini-4-neon": [
+          "claude-opus-5-5",
+          "gpt-6.2-astra",
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "claude-opus-5-5": [
+          "gpt-6.2-astra",
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "gpt-6.2-astra": [
+          "enmaas-glm-5-3-max"
+        ]
+      },
+      {
+        "work-simple-muse": [
+          "work-simple-inkling",
+          "work-simple-glm-max",
+          "work-simple-luna"
+        ]
+      },
+      {
+        "work-complex-glm-max": [
+          "rits/thinkingmachines/Inkling-2-Small",
+          "enmaas-muse-spark-open-xhigh"
+        ]
+      }
+    ]
+  }
+}

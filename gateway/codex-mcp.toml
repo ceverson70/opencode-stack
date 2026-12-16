@@ -1,0 +1,3 @@
+[mcp_servers.artificial_analysis]
+url = "https://mcp.artificialanalysis.ai/mcp"
+bearer_token_env_var = "AA_API_KEY"

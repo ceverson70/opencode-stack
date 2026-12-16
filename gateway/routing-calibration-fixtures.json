@@ -1,0 +1,377 @@
+[
+  {
+    "id": "reversal-dedup",
+    "group": "ledger",
+    "workload": "debug",
+    "prompt": "Balance starts 17, applied map empty. A request has (id, delta, fails). A previously applied id returns its old balance and changes nothing. For a new id, reject and record nothing if fails or applying delta would make balance negative. Otherwise record its new balance. Process [(a,-5,false),(b,-13,false),(c,+3,true),(b,-9,false),(a,+100,false),(c,+8,false),(b,-2,false)]. Return [final balance, per-request results], using null for rejected requests.",
+    "answer": [
+      11,
+      [
+        12,
+        null,
+        null,
+        3,
+        12,
+        11,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "visible-adjustments",
+    "group": "ledger",
+    "workload": "feature",
+    "prompt": "Implement published ledger view for ['a',3,true], ['b',4,false], ['a',-1,true], ['c',0,true], ['b',7,true], ['d',10,true], ['d',-10,true], ['a',5,false]. Include only true entries, sum by key, drop zero sums, sort by descending total then ascending key. Return pairs [id,total].",
+    "answer": [
+      [
+        "b",
+        7
+      ],
+      [
+        "a",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "safe-rollout",
+    "group": "ledger",
+    "workload": "planning",
+    "prompt": "A task plan starts with no completed steps. At the start of each round run all steps whose prerequisites finished in earlier rounds. Sort names in each round. Steps and dependencies: checksum=[], dual_write=[], backfill=[dual_write], parity=[backfill,checksum], canary=[parity], read_switch=[canary], monitor=[read_switch,parity], retire=[monitor]. Return the rounds.",
+    "answer": [
+      [
+        "checksum",
+        "dual_write"
+      ],
+      [
+        "backfill"
+      ],
+      [
+        "parity"
+      ],
+      [
+        "canary"
+      ],
+      [
+        "read_switch"
+      ],
+      [
+        "monitor"
+      ],
+      [
+        "retire"
+      ]
+    ]
+  },
+  {
+    "id": "independent-regressions",
+    "group": "ledger",
+    "workload": "review",
+    "prompt": "Review a ledger change. Contracts: (1) only POST operations publish, (2) retries with the same id return the exact stored result, (3) failed operations do not consume ids. Candidate lines: A lists rows ordered by id; B on rejected debit saves the id to the same successful-results map; C retry returns the current balance rather than the stored response; D DELETE publishes a ledger change event; E a POST applies a delta once; F a READ returns a copy. Return all and only the violating line labels in alphabetical order.",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "leases",
+    "group": "queue",
+    "workload": "debug",
+    "prompt": "One message starts visible at time 0. Reserve succeeds if not acked and now >= visible_at, increments generation and sets visible_at=now+3. Acknowledge only with current generation and strictly before expiry. Failed ack leaves state unchanged. Process reserve(0), reserve(2), ack(3,1), reserve(3), ack(4,1), ack(5,2), reserve(6). Return arrays of the operation results (generation or null for reserves, boolean for ack).",
+    "answer": [
+      1,
+      null,
+      false,
+      2,
+      false,
+      true,
+      null
+    ]
+  },
+  {
+    "id": "batch-splits",
+    "group": "queue",
+    "workload": "feature",
+    "prompt": "Implement a stable queue batcher: sort by enqueue time preserving input order for ties; a batch may contain up to three messages, one tenant, and no message later than first_time+2. Close the prior batch when the next record cannot fit. Input [a,1,x], [a,3,y], [a,2,z], [a,4,w], [b,4,p], [b,6,q], [b,7,r], [a,8,s]. Items are [tenant,time,id]. Return batches of IDs in processing order.",
+    "answer": [
+      [
+        "x",
+        "z",
+        "y"
+      ],
+      [
+        "w"
+      ],
+      [
+        "p",
+        "q"
+      ],
+      [
+        "r"
+      ],
+      [
+        "s"
+      ]
+    ]
+  },
+  {
+    "id": "retry-invariants",
+    "group": "queue",
+    "workload": "planning",
+    "prompt": "A queue can redeliver jobs and must be acknowledged after successful completion. The plan must never dispatch a completed job to the handler again. Failed or crashed jobs must remain eligible to retry. At most one worker per job may have authority to commit side effects, and all side effects honor the worker's fencing token. The per-job lease is the sole cross-worker exclusion mechanism. Which actions are independently necessary? A acknowledge only after commit B persist completion checked before dispatch C in-memory timer as sole concurrency mechanism across workers D durable per-job lease with fencing or equivalent exclusion E auto-ack before running handler F expiring durable lease so a crashed worker's uncompleted job may retry G never expire a lease. Return required letters in alphabetical order.",
+    "answer": [
+      "A",
+      "B",
+      "D",
+      "F"
+    ]
+  },
+  {
+    "id": "cursor-review",
+    "group": "queue",
+    "workload": "review",
+    "prompt": "A pull uses time then id lexicographic ordering. Contract: resume strictly after cursor, include items with timestamp equal to upper watermark, stable page order, and raise an error on invalid cursor. Proposed lines: A parse invalid cursor as null; B SELECT time <= watermark; C WHERE time >= prior_time AND id > prior_id; D ORDER BY time, id; E advance cursor to timestamp only; F use identical ordered snapshot during a page. Return labels that violate the contract.",
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ]
+  },
+  {
+    "id": "ttl-lru",
+    "group": "cache",
+    "workload": "debug",
+    "prompt": "A capacity-2 cache uses LRU among live entries. PUT expires at now+ttl, replaces existing and is most recent. GET removes expired entries and touches successful hits. Before each operation drop all entries with expiry <= now. Process PUT(0,a,7,5), PUT(1,b,8,3), GET(2,a), PUT(3,c,9,4), GET(4,b), PUT(5,d,2,3), GET(6,c), PUT(7,e,4,5), GET(8,d). Return [get results with null for misses, keys remaining most-recent first].",
+    "answer": [
+      [
+        7,
+        null,
+        9,
+        null
+      ],
+      [
+        "e"
+      ]
+    ]
+  },
+  {
+    "id": "cache-key",
+    "group": "cache",
+    "workload": "feature",
+    "prompt": "Implement a request coalescing key [method uppercase, path as written, tenant lowercase, sorted lowercase query keys and their values]. Repeated query keys remain separate and ties preserve original order. Path case and query values stay unchanged. Compute for method 'get', path '/Api/v1', tenant 'DEmo', query pairs [['B','One'],['a','UP'],['b','Two'],['A','low']].",
+    "answer": [
+      "GET",
+      "/Api/v1",
+      "demo",
+      [
+        [
+          "a",
+          "UP"
+        ],
+        [
+          "a",
+          "low"
+        ],
+        [
+          "b",
+          "One"
+        ],
+        [
+          "b",
+          "Two"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cache-precedence",
+    "group": "cache",
+    "workload": "planning",
+    "prompt": "Choose the shortest valid migration plan using letters. Requirements: deploy compatibility reader before switching writes, invalidate old namespace after all old writers stop, remove the compatibility reader as the final step, after new-schema verification completes. Steps: A deploy compatible reader; B roll new writers; C confirm old writers drained; D invalidate old keys; E verify all new-schema hits; F remove compatibility reader; G clear old namespace before B. The steps B,C,D,E depend sequentially on the prior step in this workflow. Return the ordered required letters.",
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  },
+  {
+    "id": "negative-cache",
+    "group": "cache",
+    "workload": "review",
+    "prompt": "A shared cache stores negative results. Contract: use a tenant-scoped key; only cache durable not-found results; negative TTL at most 10s; writes invalidate negative entries after commit. Proposed lines: A key by tenant and id; B cache timeout for 5s; C cache durable missing for 30s; D invalidate right after starting a write transaction; E treat miss as distinct from cached not-found; F TTL check on read. Return the violating labels alphabetically.",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "canary-gate",
+    "group": "release",
+    "workload": "debug",
+    "prompt": "At each sample, reset good streak to zero on any red metric. After 2 consecutive good samples advance traffic one stage and reset streak. Two red samples while at the same stage, even with one intervening good, roll back to stage 0 and reset both counters. Advancing also resets red count. Starting stage 0, process [good,good,red,good,red,good,good,good,good,red]. Return stage after each sample.",
+    "answer": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  {
+    "id": "release-order",
+    "group": "release",
+    "workload": "feature",
+    "prompt": "Sort versions high-to-low with SemVer precedence. Real releases precede prereleases at same version. For prerelease token compare numbers numerically; numeric tokens precede strings; strings lexical; a shorter equally prefixed list precedes its longer extension. Build identifiers have no effect and ties preserve input order. Sort ['2.1.0-rc.2','2.1.0-rc.10','2.1.0+linux','2.0.9','2.1.0-rc','2.1.0-alpha','2.1.0+mac','2.1.0-2'].",
+    "answer": [
+      "2.1.0+linux",
+      "2.1.0+mac",
+      "2.1.0-rc.10",
+      "2.1.0-rc.2",
+      "2.1.0-rc",
+      "2.1.0-alpha",
+      "2.1.0-2",
+      "2.0.9"
+    ]
+  },
+  {
+    "id": "release-waves",
+    "group": "release",
+    "workload": "planning",
+    "prompt": "All changes are ready. Each round can do up to two steps and always takes the lexicographically earliest ready steps. Dependencies: audit=[], build=[], inventory=[], canary=[audit,build], freeze=[inventory], observe=[canary], promote=[observe,freeze], tag=[promote]. Return rounds. A prerequisite must complete in a previous round.",
+    "answer": [
+      [
+        "audit",
+        "build"
+      ],
+      [
+        "canary",
+        "inventory"
+      ],
+      [
+        "freeze",
+        "observe"
+      ],
+      [
+        "promote"
+      ],
+      [
+        "tag"
+      ]
+    ]
+  },
+  {
+    "id": "rollout-budget",
+    "group": "release",
+    "workload": "review",
+    "prompt": "Rollout constraints: abort at error >=2%, keep at least one healthy old replica until canary acceptance, replace at most one instance at once, and retain last artifact to rollback. Proposed lines: A abort at error >2%; B keep old replicas during canary; C replace up to two instances simultaneously; D delete previous artifact after acceptance; E set rollback window to 24h; F always keep previous artifact throughout the 24h rollback window. D executes immediately after canary acceptance. Report all violating lines.",
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "paged-checkpoint",
+    "group": "search",
+    "workload": "debug",
+    "prompt": "Pages have stable ordered IDs. A checkpoint advances only on a successful page and is the greatest ID recorded on that page or the old checkpoint, whichever is higher. A failed page has no writes. Ignore any IDs <= existing checkpoint before writes. Starting checkpoint 3, process [success:[2,4,4,5], fail:[6,7], success:[5,7,8], success:[4,9], fail:[10], success:[9,10]]. Duplicate IDs within a page write once. Return an array of exactly two elements: first, the six checkpoint values after each page; second, six arrays listing the distinct IDs actually written on each page in encounter order. Use [] for a page that writes nothing.",
+    "answer": [
+      [
+        5,
+        5,
+        8,
+        9,
+        9,
+        10
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [],
+        [
+          7,
+          8
+        ],
+        [
+          9
+        ],
+        [],
+        [
+          10
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "bounded-search",
+    "group": "search",
+    "workload": "feature",
+    "prompt": "Implement layer-by-layer directed search from A. Process adjacent destinations alphabetically, and mark visited when queued. Stop after nodes at distance 2; include their visits. Graph A->[C,B], B->[D,A,E], C->[E,F], D->[G], E->[H], F->[]. Return [nodes in visitation order, parent of F, number of nodes visited at distance 2].",
+    "answer": [
+      [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "C",
+      3
+    ]
+  },
+  {
+    "id": "reindex",
+    "group": "search",
+    "workload": "planning",
+    "prompt": "Plan cutover where reads never point at an incomplete index. Step dependencies: a=record source watermark []; b=create index []; c=backfill initial data [a,b]; d=apply updates after watermark [c]; e=verify parity [d]; f=switch read alias [e]; g=observe rollback window [f]; h=delete old index [g]. Report earliest rounds if independent steps can run together. Sort names alphabetically in each round.",
+    "answer": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c"
+      ],
+      [
+        "d"
+      ],
+      [
+        "e"
+      ],
+      [
+        "f"
+      ],
+      [
+        "g"
+      ],
+      [
+        "h"
+      ]
+    ]
+  },
+  {
+    "id": "relevance-merge",
+    "group": "search",
+    "workload": "review",
+    "prompt": "Search spec: rank by score descending then ID ascending, dedupe by ID using highest score, exclude archived docs before computing limit, and give a deterministic cursor. Candidate lines: A sort score ascending; B upsert by retaining lowest duplicate score; C filter archived before result cap; D cursor serializes score and ID; E take limit before filtering archived; F order by score descending but leave ID ties arbitrary. Return all and only violating labels.",
+    "answer": [
+      "A",
+      "B",
+      "E",
+      "F"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "key_env": "LITELLM_ROUTER_FREE_KEY",
+    "hard_quota_upstream": false,
+    "route": {
+      "id": "rits/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "rank": 1,
+      "context": 1048576,
+      "max_output": 8192,
+      "data_classes": [
+        "company-approved"
+      ],
+      "tasks": [
+        "debug",
+        "feature",
+        "long_context",
+        "review"
+      ],
+      "tools": true,
+      "approved": true,
+      "cost_class": "company_free",
+      "rates": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "key_env": "LITELLM_ROUTER_FREE_KEY",
+    "hard_quota_upstream": false,
+    "route": {
+      "id": "rits/thinkingmachines/Inkling-2-Small",
+      "rank": 2,
+      "context": 1048576,
+      "max_output": 8192,
+      "data_classes": [
+        "company-approved"
+      ],
+      "tasks": [
+        "debug",
+        "feature",
+        "long_context",
+        "review"
+      ],
+      "tools": true,
+      "approved": true,
+      "cost_class": "company_free",
+      "rates": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "key_env": "LITELLM_ROUTER_FREE_KEY",
+    "hard_quota_upstream": false,
+    "route": {
+      "id": "rits/zai-org/glm-5-3",
+      "rank": 3,
+      "context": 1048576,
+      "max_output": 8192,
+      "data_classes": [
+        "company-approved"
+      ],
+      "tasks": [
+        "debug",
+        "feature",
+        "long_context",
+        "review"
+      ],
+      "tools": true,
+      "approved": true,
+      "cost_class": "company_free",
+      "rates": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]

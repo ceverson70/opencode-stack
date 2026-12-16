@@ -1,0 +1,1 @@
+Vendored tracked source and fixtures from [SkillRouter](https://github.com/zhengyanzhao1997/SkillRouter) at commit `2f0c69fe6786bfee6312a1ab5d5f69abdc6bd245`. Its license is included. Model weights and the upstream Git history are kept outside this repository.

@@ -1,0 +1,638 @@
+[
+  {
+    "id": "acquire-codebase-knowledge",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/acquire-codebase-knowledge/SKILL.md",
+    "triggers": [
+      "codebase onboarding",
+      "map this codebase",
+      "repo onboarding",
+      "document this architecture"
+    ]
+  },
+  {
+    "id": "context-map",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/context-map/SKILL.md",
+    "triggers": [
+      "context map",
+      "map affected files",
+      "files affected",
+      "trace files for"
+    ]
+  },
+  {
+    "id": "bug-reproduction-brief",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/bug-reproduction-brief/SKILL.md",
+    "triggers": [
+      "minimal reproduction",
+      "reproduce this bug",
+      "bug reproduction",
+      "reproduce the bug"
+    ]
+  },
+  {
+    "id": "create-specification",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/create-specification/SKILL.md",
+    "triggers": [
+      "technical specification",
+      "technical spec",
+      "system requirements",
+      "interface specification"
+    ]
+  },
+  {
+    "id": "create-technical-spike",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/create-technical-spike/SKILL.md",
+    "triggers": [
+      "technical spike",
+      "feasibility spike",
+      "time boxed investigation"
+    ]
+  },
+  {
+    "id": "create-architectural-decision-record",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/create-architectural-decision-record/SKILL.md",
+    "triggers": [
+      "architectural decision record",
+      "architecture decision",
+      "write an adr"
+    ]
+  },
+  {
+    "id": "create-implementation-plan",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/create-implementation-plan/SKILL.md",
+    "triggers": [
+      "implementation plan",
+      "plan the implementation",
+      "execution handoff"
+    ]
+  },
+  {
+    "id": "threat-model-analyst",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "threat model",
+      "stride analysis",
+      "trust boundary review"
+    ]
+  },
+  {
+    "id": "frontend-design",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/frontend-design/SKILL.md",
+    "triggers": [
+      "frontend design",
+      "design this ui",
+      "design a landing page",
+      "visual redesign"
+    ]
+  },
+  {
+    "id": "docker-expert",
+    "source": "personal skill",
+    "path": ".agents/skills/docker-expert/SKILL.md",
+    "triggers": [
+      "dockerfile",
+      "container image",
+      "multi stage build",
+      "docker compose"
+    ]
+  },
+  {
+    "id": "mcp-builder",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/mcp-builder/SKILL.md",
+    "triggers": [
+      "build an mcp server",
+      "implement an mcp server",
+      "design an mcp server",
+      "create an mcp server"
+    ]
+  },
+  {
+    "id": "test-gap-audit",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/test-gap-audit/SKILL.md",
+    "triggers": [
+      "test gap",
+      "missing tests",
+      "coverage gaps",
+      "coverage audit",
+      "test gaps",
+      "audit tests"
+    ]
+  },
+  {
+    "id": "webapp-testing",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "triggers": [
+      "browser smoke test",
+      "playwright test",
+      "test the web app",
+      "browser reproduction",
+      "browser console"
+    ]
+  },
+  {
+    "id": "bug-receipt",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/bug-receipt/SKILL.md",
+    "triggers": [
+      "bug receipt",
+      "prove the fix",
+      "verify the bug fix",
+      "defect closeout"
+    ]
+  },
+  {
+    "id": "code-review",
+    "source": "personal skill",
+    "path": ".agents/skills/code-review/SKILL.md",
+    "triggers": [
+      "code review",
+      "review this diff",
+      "review my changes",
+      "independent review"
+    ]
+  },
+  {
+    "id": "pr-address-feedback",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/pr-address-feedback/SKILL.md",
+    "triggers": [
+      "pr comments",
+      "review comments",
+      "review feedback",
+      "pull request feedback"
+    ]
+  },
+  {
+    "id": "security-review",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "security review",
+      "defensive audit",
+      "dependency audit",
+      "secret exposure"
+    ]
+  },
+  {
+    "id": "postgresql-code-review",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/postgresql-code-review/SKILL.md",
+    "triggers": [
+      "postgresql review",
+      "review postgresql",
+      "review postgres schema",
+      "postgres code review",
+      "review this postgresql",
+      "postgresql schema"
+    ]
+  },
+  {
+    "id": "sql-object-impact-analysis",
+    "source": "github/awesome-copilot",
+    "revision": "1db13942ffcb54ad2ebe87ce36d0683a898050e1",
+    "triggers": [
+      "sql impact",
+      "database dependencies",
+      "schema dependencies",
+      "impact of changing the table"
+    ]
+  },
+  {
+    "id": "diagnose-ci-gate",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/diagnose-ci-gate/SKILL.md",
+    "triggers": [
+      "failing ci",
+      "ci failed",
+      "ci failure",
+      "ci gate",
+      "failing check"
+    ]
+  },
+  {
+    "id": "github-actions-hardening",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/github-actions-hardening/SKILL.md",
+    "triggers": [
+      "harden github actions",
+      "actions permissions",
+      "workflow security",
+      "third party action pinning"
+    ]
+  },
+  {
+    "id": "devops-rollout-plan",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/devops-rollout-plan/SKILL.md",
+    "triggers": [
+      "rollout plan",
+      "rollback plan",
+      "production rollout",
+      "plan the deployment"
+    ]
+  },
+  {
+    "id": "github-release",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/github-release/SKILL.md",
+    "triggers": [
+      "github release",
+      "release notes",
+      "release pr",
+      "prepare a release"
+    ]
+  },
+  {
+    "id": "incident-postmortem",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/incident-postmortem/SKILL.md",
+    "triggers": [
+      "incident postmortem",
+      "blameless postmortem",
+      "incident review"
+    ]
+  },
+  {
+    "id": "web-performance-investigation",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/web-performance-investigation/SKILL.md",
+    "triggers": [
+      "web performance",
+      "web vitals",
+      "lcp regression",
+      "frontend performance trace"
+    ]
+  },
+  {
+    "id": "dependabot",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/dependabot/SKILL.md",
+    "triggers": [
+      "dependabot",
+      "dependency update grouping"
+    ]
+  },
+  {
+    "id": "documentation-writer",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/documentation-writer/SKILL.md",
+    "triggers": [
+      "write documentation",
+      "write a readme",
+      "write a how to",
+      "developer documentation",
+      "document this feature"
+    ]
+  },
+  {
+    "id": "docs-sync-audit",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/docs-sync-audit/SKILL.md",
+    "triggers": [
+      "docs drift",
+      "documentation drift",
+      "docs sync",
+      "audit docs"
+    ]
+  },
+  {
+    "id": "doc-coauthoring",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/doc-coauthoring/SKILL.md",
+    "triggers": [
+      "coauthor a document",
+      "stakeholder draft",
+      "coauthor a proposal"
+    ]
+  },
+  {
+    "id": "lean-comments",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/lean-comments/SKILL.md",
+    "triggers": [
+      "audit code comments",
+      "refine source comments",
+      "clean up comments"
+    ]
+  },
+  {
+    "id": "internal-comms",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/internal-comms/SKILL.md",
+    "triggers": [
+      "stakeholder update",
+      "sprint update",
+      "internal announcement",
+      "internal communication"
+    ]
+  },
+  {
+    "id": "meeting-minutes",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/meeting-minutes/SKILL.md",
+    "triggers": [
+      "meeting minutes",
+      "meeting notes",
+      "meeting action items"
+    ]
+  },
+  {
+    "id": "docx",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/docx/SKILL.md",
+    "triggers": [
+      "docx",
+      "word document",
+      "word template"
+    ]
+  },
+  {
+    "id": "pptx",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/pptx/SKILL.md",
+    "triggers": [
+      "pptx",
+      "powerpoint",
+      "slide deck"
+    ]
+  },
+  {
+    "id": "xlsx",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/xlsx/SKILL.md",
+    "triggers": [
+      "xlsx",
+      "excel workbook",
+      "excel spreadsheet"
+    ]
+  },
+  {
+    "id": "pdf",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/pdf/SKILL.md",
+    "triggers": [
+      "pdf file",
+      "pdf form",
+      "extract from pdf"
+    ]
+  },
+  {
+    "id": "harness-engineering",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/harness-engineering/SKILL.md",
+    "triggers": [
+      "harness engineering",
+      "recurring agent mistake",
+      "agent regression check"
+    ]
+  },
+  {
+    "id": "create-agentsmd",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/create-agentsmd/SKILL.md",
+    "triggers": [
+      "agents md",
+      "repo instructions file",
+      "create repository instructions"
+    ]
+  },
+  {
+    "id": "agent-skill-stack",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "suggest skills",
+      "find a skill",
+      "skill discovery",
+      "skill catalog gaps"
+    ]
+  },
+  {
+    "id": "suggest-agent-roles",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "suggest agents",
+      "suggest agent roles",
+      "which subagent"
+    ]
+  },
+  {
+    "id": "suggest-repo-instructions",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "suggest repo instructions",
+      "suggest repository rules",
+      "suggest conventions"
+    ]
+  },
+  {
+    "id": "skill-creator",
+    "source": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/skill-creator/SKILL.md",
+    "triggers": [
+      "create a skill",
+      "write a skill",
+      "improve a skill"
+    ]
+  },
+  {
+    "id": "skill-distribution-audit",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/skill-distribution-audit/SKILL.md",
+    "triggers": [
+      "skill distribution",
+      "skill packaging",
+      "catalog manifest drift"
+    ]
+  },
+  {
+    "id": "eval-driven-dev",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/eval-driven-dev/SKILL.md",
+    "triggers": [
+      "eval driven development",
+      "build llm evals",
+      "python llm evaluation"
+    ]
+  },
+  {
+    "id": "verify-agent-action",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/verify-agent-action/SKILL.md",
+    "triggers": [
+      "verify agent action",
+      "verify tool approval",
+      "review proposed agent action"
+    ]
+  },
+  {
+    "id": "mcp-release-qa",
+    "source": "github/awesome-copilot",
+    "revision": "ecb02268b515947916b88e818aa253de7cab48e0",
+    "path": "skills/mcp-release-qa/SKILL.md",
+    "triggers": [
+      "mcp release qa",
+      "verify mcp release",
+      "mcp protocol conformance"
+    ]
+  },
+  {
+    "id": "jira-manage",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "jira",
+      "jira ticket",
+      "jira issue"
+    ]
+  },
+  {
+    "id": "confluence-manage",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "confluence",
+      "confluence page"
+    ]
+  },
+  {
+    "id": "slack-integration",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "slack",
+      "slack thread"
+    ]
+  },
+  {
+    "id": "google-drive-search",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "google drive",
+      "drive file"
+    ],
+    "criteria": "Use for finding, listing, or identifying Google Drive files as the requested result. An identified document can be retrieved as preparation for editing or writing without making file discovery the primary workflow."
+  },
+  {
+    "id": "google-docs-edit",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "google docs",
+      "google doc"
+    ],
+    "criteria": "Use when the requested result is writing, revising, or reviewing the contents of a Google Docs document, including when finding the document in Drive is a preparatory step."
+  },
+  {
+    "id": "google-sheets-work",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "google sheets",
+      "google sheet"
+    ]
+  },
+  {
+    "id": "google-calendar-schedule",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "google calendar",
+      "calendar invite"
+    ]
+  },
+  {
+    "id": "gmail-draft",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "gmail",
+      "draft an email"
+    ]
+  },
+  {
+    "id": "grounded-docs-research",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "grounded docs",
+      "official library docs",
+      "verify library documentation"
+    ]
+  },
+  {
+    "id": "artificial-analysis-compare",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "artificial analysis",
+      "compare model benchmarks",
+      "compare coding benchmarks"
+    ]
+  },
+  {
+    "id": "engram-memory-review",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "engram",
+      "memory review",
+      "review remembered preferences"
+    ]
+  },
+  {
+    "id": "litellm-routing-maintenance",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "litellm routing",
+      "gateway maintenance",
+      "validate model routing",
+      "litellm budget"
+    ]
+  },
+  {
+    "id": "strands-selection-eval",
+    "source": "local OpenCode guidance",
+    "triggers": [
+      "strands selection",
+      "skill router eval",
+      "skill selection eval",
+      "tool selection eval"
+    ]
+  }
+]
